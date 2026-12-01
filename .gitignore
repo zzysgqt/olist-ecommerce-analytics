@@ -5,6 +5,7 @@ __pycache__/
 
 # Local learning notes are kept outside the public portfolio.
 study/
+tmp/
 
 data/olist.zip
 data/raw/*.csv

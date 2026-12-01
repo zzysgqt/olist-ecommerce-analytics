@@ -4,6 +4,8 @@
 
 ![Olist 电商经营仪表盘](outputs/figures/olist_business_dashboard.png)
 
+[一页式项目总结（PDF）](output/pdf/Olist项目一页式总结.pdf)
+
 ## 我想回答的问题
 
 - 订单规模和客户支付金额如何变化，月度峰值由订单量还是客单价推动？
