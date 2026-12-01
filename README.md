@@ -69,7 +69,7 @@ olist-ecommerce-analytics/
 
 ## 本地复现
 
-在 Windows PowerShell 中进入项目根目录：
+使用 Python 3.11，在 Windows PowerShell 中进入项目根目录：
 
 ```powershell
 python -m venv .venv
