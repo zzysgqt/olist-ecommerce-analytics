@@ -4,7 +4,7 @@
 
 ![Olist 电商经营仪表盘](outputs/figures/olist_business_dashboard.png)
 
-[一页式项目总结（PDF）](output/pdf/Olist项目一页式总结.pdf)
+**快速导航：** [主要结论](#主要结论) · [关键处理](#分析过程中的关键处理) · [本地复现](#本地复现) · [分析边界](#分析边界)
 
 ## 我想回答的问题
 
