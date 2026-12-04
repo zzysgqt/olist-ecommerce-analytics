@@ -1,0 +1,42 @@
+配送线路优先级结果表 - 校验摘要
+生成时间：2026-12-04 17:05:29
+数据库：data/processed/olist.db
+SQL：case_studies/delivery_route_risk/code/route_priority.sql
+结果文件：case_studies/delivery_route_risk/data/route_priority.csv
+
+一、总体信息
+- 结果行数（线路数）：70
+- 参与聚合的单卖家已送达订单数：95195
+- 可比较的 delivered 订单数（含多卖家）：96470
+- 因多卖家被排除的订单数：1275
+- 全量线路数（未加样本门槛）：408；其中小样本线路 338 条、5126 单被排除
+- 结果合计 order_count：90069；late_orders：7345；reviewed_order_count：89474；low_review_orders：10995
+- 被样本门槛排除的最大线路：SP → AM（99 单）
+
+二、逐项检查
+[PASS] route 唯一性：结果 70 行，去重后 70 个 route
+[PASS] 最低样本量 order_count >= 100：最小 100，最大 30313
+[PASS] late_orders <= order_count：最大 late_orders = 1907
+[PASS] reviewed_order_count <= order_count：全部满足
+[PASS] low_review_orders <= reviewed_order_count：全部满足
+[PASS] late_rate_pct 在 0~100：范围 0.0 ~ 26.38
+[PASS] low_review_rate_pct 在 0~100：范围 3.51 ~ 23.81
+[PASS] 关键字段无 NULL：关键字段 NULL 计数均为 0；avg_late_days 允许为空（无迟到订单）
+[PASS] 百分比与分子分母一致：按四舍五入复核全部一致
+[PASS] 订单级未发生连接膨胀：order_base 行数 95195，去重 order_id 95195
+[PASS] 结果订单总数与订单级明细一致：主结果 90069 + 小样本 5126 = 95195，订单级明细 95195
+[PASS] 多卖家订单已排除：可比较 96470，单卖家 95195，多卖家 1275
+[PASS] Top 线路样本充足：前 10 条最小 order_count = 951
+[PASS] SP → RJ 与预期结果一致：订单 8048 / 迟到 1258 / 15.63% / 平均迟到 12.98 天 / 低评分率 19.69%
+
+三、口径说明
+- 线路 = seller_state → customer_state；仅 order_status = 'delivered'。
+- 实际送达与预计送达均非空；仅保留 COUNT(DISTINCT seller_id)=1 的单卖家订单。
+- 迟到：实际送达时间 > 预计送达时间；avg_late_days 仅对迟到订单求平均。
+- 低评分：订单平均 review_score <= 2；分母为有评价订单数。
+- 主结果仅保留 order_count >= 100，按 late_orders 降序、late_rate_pct 降序。
+
+四、备注
+- avg_late_days 为 NULL 的线路：RS → SC（无迟到订单时按口径保持 NULL，不填 0）。
+- 评价表存在一单多行，已先按 order_id 聚合平均评分；商品表已先按 order_id 聚合卖家数。
+- 总体结论：全部校验通过。

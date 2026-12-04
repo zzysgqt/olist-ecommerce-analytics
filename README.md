@@ -27,6 +27,17 @@
 - [商品品类与卖家结构](docs/product_seller_findings.md)
 - [履约质量与客户评价](docs/delivery_review_findings.md)
 
+## 延展案例：跨州配送线路风险分析
+
+在整体履约分析基础上，我继续把订单下钻到“卖家州 → 客户州”线路层面，综合延迟订单数、延迟率、平均延迟天数和低评分率确定排查顺序。结果显示，**SP → RJ 应作为第一优先排查线路**；**SP → SP** 虽然延迟率低于整体水平，但延迟订单绝对数量最多，更适合持续进行规模监控。
+
+这个案例包含可复现 SQL、结果校验、5 张静态图、离线 ECharts 数据大屏和答辩演示文稿：
+
+- [查看完整案例](case_studies/delivery_route_risk/README.md)
+- [打开数据大屏源码](case_studies/delivery_route_risk/dashboard.html)
+
+![跨州配送线路经营看板](case_studies/delivery_route_risk/figures/dashboard_preview.png)
+
 ## 分析过程中的关键处理
 
 - 逐表确认“一行代表什么”，检查候选键、缺失值和订单生命周期冲突；
@@ -56,6 +67,8 @@ olist-ecommerce-analytics/
 │   ├── raw/                 # Kaggle 原始 CSV（本地）
 │   └── processed/           # SQLite 数据库（本地）
 ├── docs/                    # 分析报告、数据字典和业务背景
+├── case_studies/
+│   └── delivery_route_risk/ # 跨州配送线路延展案例、图表、大屏与演示文稿
 ├── outputs/
 │   ├── figures/             # 仪表盘
 │   └── tables/              # 仪表盘对应的结果表
