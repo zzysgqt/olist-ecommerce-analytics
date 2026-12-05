@@ -26,7 +26,6 @@
 ## 成果
 
 - [离线交互式数据大屏](dashboard.html)：下载本目录后双击即可打开，无需联网或启动服务器。
-- [答辩演示文稿](presentation/Olist跨州配送线路风险分析.pptx)
 - [SQL 查询](code/route_priority.sql)
 - [结果生成与校验脚本](code/run_route_priority.py)
 - [图表生成脚本](code/make_figures.py)
