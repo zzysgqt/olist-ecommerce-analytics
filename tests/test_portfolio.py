@@ -1,6 +1,7 @@
 """Offline checks for SQL behavior and the published Olist snapshot."""
 import csv
 import json
+import re
 import sqlite3
 import unittest
 from pathlib import Path
@@ -76,3 +77,12 @@ class PortfolioTests(unittest.TestCase):
             low = sum(int(r["low_review_orders"]) for r in group)
             reviewed = sum(int(r["reviewed_order_count"]) for r in group)
             self.assertEqual(round(100 * low / reviewed, 2), expected)
+
+    def test_readme_paths(self):
+        for page in (ROOT / "README.md", ROOT / "README.en.md", CASE / "README.md"):
+            text = page.read_text(encoding="utf8")
+            for link in re.findall(r"\]\(([^)]+)\)", text):
+                if link.startswith("#"):
+                    self.assertIn("## " + link[1:], text)
+                elif not link.startswith("https://"):
+                    self.assertTrue((page.parent / link).exists(), (page, link))

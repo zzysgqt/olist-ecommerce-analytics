@@ -1,6 +1,8 @@
 # Olist 电商经营分析
 
-[**在线体验配送看板 ↗**](https://zzysgqt.github.io/olist-ecommerce-analytics/) · [线路分析报告](case_studies/delivery_route_risk/README.md) · [SQL 查询](sql/) · [本地复现](#本地复现)
+[English](README.en.md) · [**在线体验配送看板 ↗**](https://zzysgqt.github.io/olist-ecommerce-analytics/) · [线路分析报告](case_studies/delivery_route_risk/README.md) · [SQL 查询](sql/) · [本地复现](#本地复现)
+
+![配送延迟率对比，SP → RJ 为 15.63%，70 条线路整体为 8.15%，SP → SP 为 6.29%](docs/cover.svg)
 
 **如果本周只能排查一条配送线路，该选哪条？** 在巴西 Olist 的 99,441 笔历史订单中，圣保罗州内（SP → SP）延迟订单最多，但我建议先查圣保罗州发往里约热内卢州的订单（SP → RJ）。这条线路有 1,258 笔延迟，延迟率达 **15.63%**，接近入选线路整体水平的两倍。
 
@@ -90,8 +92,8 @@ python -m pip install -r requirements.txt
 
 ```powershell
 python scripts/build_database.py
-python scripts/create_portfolio_dashboard.py
 python scripts/validate_project.py
+python scripts/create_portfolio_dashboard.py
 ```
 
 也可以单独执行任意查询：
@@ -101,6 +103,18 @@ python scripts/run_query.py sql/24_delivery_review_relationship.sql
 ```
 
 成功后会生成 `data/processed/olist.db` 和 `outputs/figures/olist_business_dashboard.png`。校验脚本会重新执行仪表盘底层 SQL，并逐表核对数据库结果与仓库中的 CSV。
+
+## 自动测试与发布
+
+在项目根目录运行以下命令，只需 Python 标准库，无需下载原始订单。
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+测试使用模拟订单验证单卖家筛选、同一订单多条评价的处理和 100 单门槛，并检查低评分率分母、看板内嵌数据与 70 条线路明细。完整数据库核验仍需运行上面的 `validate_project.py`。
+
+[GitHub Actions](https://github.com/zzysgqt/olist-ecommerce-analytics/actions/workflows/portfolio.yml) 在向主分支提交代码或发起合并请求时运行检查。主分支通过后，GitHub Pages 仅发布 `case_studies/delivery_route_risk/dashboard.html`。若线路结果发生变化，需同步更新 HTML 内嵌数据、预览图和封面。
 
 ## 分析边界
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Olist | E-commerce analytics</title>
+  <desc id="desc">Late delivery rates for two routes compared with the pooled rate across 70 routes.</desc>
+  <rect width="1200" height="260" rx="18" fill="#0b2036"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f5faff">
+    <text x="46" y="54" font-size="17" letter-spacing="3" fill="#57dfc7">BRAZIL   /   2016–2018</text>
+    <text x="42" y="128" font-size="65" font-weight="bold">Olist</text>
+    <text x="46" y="173" font-size="33">E-commerce analytics</text>
+    <text x="46" y="221" font-size="20" fill="#afc9de">99,441 orders   ·   SQL   /   Python   /   ECharts</text>
+    <path d="M562 40V220" stroke="#32516a"/>
+    <g font-size="20">
+      <text x="611" y="54" font-size="17" letter-spacing="2" fill="#afc9de">LATE DELIVERY RATE</text>
+      <text x="611" y="107">SP → RJ</text>
+      <text x="611" y="159">70 routes</text>
+      <text x="611" y="211">SP → SP</text>
+      <path d="M733 78V222" stroke="#526d82"/>
+      <rect x="733" y="86" width="312.6" height="26" rx="4" fill="#57dfc7"/>
+      <rect x="733" y="138" width="163" height="26" rx="4" fill="#92aabd"/>
+      <rect x="733" y="190" width="125.8" height="26" rx="4" fill="#60b4fb"/>
+      <g font-weight="bold" text-anchor="end">
+        <text x="1153" y="107" fill="#57dfc7">15.63%</text>
+        <text x="1153" y="159">8.15%</text>
+        <text x="1153" y="211">6.29%</text>
+      </g>
+    </g>
+  </g>
+</svg>
