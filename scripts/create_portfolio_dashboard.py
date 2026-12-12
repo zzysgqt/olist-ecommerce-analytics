@@ -42,30 +42,6 @@ def add_bar_labels(axis, values, *, orientation, suffix="", decimals=0) -> None:
             )
 
 
-def save_delivery_highlight(delivery: pd.DataFrame) -> None:
-    """Compare low-review rates using reviewed orders as the denominator."""
-    totals = delivery.groupby(delivery["delay_bucket"].eq("On time"))[
-        ["low_review_orders", "reviewed_order_count"]
-    ].sum()
-    rates = 100 * totals["low_review_orders"] / totals["reviewed_order_count"]
-    values = rates.reindex([False, True])
-
-    figure, axis = plt.subplots(figsize=(7.5, 2.7), layout="constrained")
-    axis.barh(["Late", "On time"], values, color=["#B45309", "#0F766E"], height=0.48)
-    axis.invert_yaxis()
-    axis.set(xlim=(0, 65), xticks=[0, 15, 30, 45, 60])
-    axis.set_xticklabels(["0%", "15%", "30%", "45%", "60%"])
-    axis.set_title("Low-review rate by delivery status", loc="left", fontweight="bold")
-    axis.set_axisbelow(True)
-    axis.yaxis.grid(False)
-    for spine in axis.spines.values():
-        spine.set_visible(False)
-    add_bar_labels(axis, values, orientation="horizontal", suffix="%", decimals=1)
-
-    figure.savefig(FIGURE_DIR / "delivery_low_review_rate.png", dpi=170, facecolor="white")
-    plt.close(figure)
-
-
 def main() -> None:
     if not DATABASE_PATH.exists():
         raise FileNotFoundError(
@@ -90,7 +66,6 @@ def main() -> None:
     delivery.to_csv(TABLE_DIR / "delivery_review.csv", index=False)
 
     plt.style.use("seaborn-v0_8-whitegrid")
-    save_delivery_highlight(delivery)
     colors = {
         "blue": "#2563EB",
         "teal": "#0F766E",

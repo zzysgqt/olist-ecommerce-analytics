@@ -1,12 +1,10 @@
 # Olist 电商经营分析
 
-这是一个基于巴西 Olist 约 10 万笔公开订单的 **SQL 电商经营分析项目**，涵盖经营趋势、客户复购与 RFM、商品与卖家结构、履约与评价四个主题。
+这是一个以巴西 Olist 公开订单数据为基础的 SQL 分析项目。我从 9 张原始 CSV 建立 SQLite 数据库，先处理表粒度、重复连接和客户身份等数据问题，再完成经营趋势、客户、商品卖家和履约体验四个主题的分析。Python 只用于数据导入、结果校验和图表输出，主要业务计算保留在 SQL 中。
 
-[查看主要结论](#主要结论) · [关键数据处理](#分析过程中的关键处理) · [本地复现](#本地复现) · [分析边界](#分析边界)
+![Olist 电商经营仪表盘](outputs/figures/olist_business_dashboard.png)
 
-![Olist 电商经营仪表盘，展示月度订单趋势、RFM 客群、商品品类和履约评价](outputs/figures/olist_business_dashboard.png)
-
-我从 9 张原始 CSV 建立 SQLite 数据库，先校验表粒度、连接重复和客户身份，再用 SQL 计算业务指标，用 Python 导入数据、校验结果并生成图表。
+**快速导航：** [主要结论](#主要结论) · [关键处理](#分析过程中的关键处理) · [本地复现](#本地复现) · [分析边界](#分析边界)
 
 ## 我想回答的问题
 
@@ -36,7 +34,6 @@
 这个案例包含可复现 SQL、结果校验、5 张静态图、离线 ECharts 数据大屏和答辩演示文稿：
 
 - [查看完整案例](case_studies/delivery_route_risk/README.md)
-- [在线体验配送线路看板](https://zzysgqt.github.io/olist-ecommerce-analytics/)
 - [打开数据大屏源码](case_studies/delivery_route_risk/dashboard.html)
 
 ![跨州配送线路经营看板](case_studies/delivery_route_risk/figures/dashboard_preview.png)
