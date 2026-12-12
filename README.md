@@ -1,42 +1,36 @@
 # Olist 电商经营分析
 
-这是一个以巴西 Olist 公开订单数据为基础的 SQL 分析项目。我从 9 张原始 CSV 建立 SQLite 数据库，先处理表粒度、重复连接和客户身份等数据问题，再完成经营趋势、客户、商品卖家和履约体验四个主题的分析。Python 只用于数据导入、结果校验和图表输出，主要业务计算保留在 SQL 中。
+[**在线体验配送看板 ↗**](https://zzysgqt.github.io/olist-ecommerce-analytics/) · [线路分析报告](case_studies/delivery_route_risk/README.md) · [SQL 查询](sql/) · [本地复现](#本地复现)
 
-![Olist 电商经营仪表盘](outputs/figures/olist_business_dashboard.png)
+**如果本周只能排查一条配送线路，该选哪条？** 在巴西 Olist 的 99,441 笔历史订单中，圣保罗州内（SP → SP）延迟订单最多，但我建议先查圣保罗州发往里约热内卢州的订单（SP → RJ）。这条线路有 1,258 笔延迟，延迟率达 **15.63%**，接近入选线路整体水平的两倍。
 
-**快速导航：** [主要结论](#主要结论) · [关键处理](#分析过程中的关键处理) · [本地复现](#本地复现) · [分析边界](#分析边界)
+我用 **SQL（SQLite）** 分析经营趋势、客户复购、卖家结构与配送体验，用 **Python** 导入 9 张原始表、校验结果并绘图，再用 **ECharts** 展示 70 条线路的风险差异。
 
-## 我想回答的问题
-
-- 订单规模和客户支付金额如何变化，月度峰值由订单量还是客单价推动？
-- 平台复购规模有多大，客户多久再次购买，哪些 RFM 客群值得优先运营？
-- 哪些品类和卖家贡献主要商品销售额，供给是否过度集中？
-- 配送延迟与低评分是否同时出现，控制订单结构后关系是否仍存在？
+[![配送线路交互看板，点击查看各线路的延迟规模、延迟率和低评分率](case_studies/delivery_route_risk/figures/dashboard_preview.png)](https://zzysgqt.github.io/olist-ecommerce-analytics/)
 
 ## 主要结论
 
-1. **2017-11 是可比月份中的订单峰值。** 已送达订单 7,289 笔，环比增长 62.77%；同期客单价并非最高，因此支付金额峰值主要由订单量推动。数据中没有活动和流量字段，不能进一步断言是促销造成的。
-2. **历史窗口内的复购客户比例为 3.00%。** 93,358 名已送达客户中，2,801 人至少购买两次。30 天内的相邻订单占 50.13%，但其中不少发生在同一天，可能包含拆单或连续下单，不能全部解释为商品消耗后的复购。
-3. **商品和卖家结构都存在头部，但并非单点依赖。** `health_beauty` 贡献 9.33% 的商品销售额；第一名卖家只占 1.72%，而约 4.28% 的卖家合计贡献 50%。
-4. **延迟与低评分有明显关联。** 96,470 笔可比较订单的延迟率为 8.11%；延迟订单低评分率为 53.99%，准时订单为 9.19%。在不同订单结构内方向仍一致，但观察数据只能说明相关，不能证明因果。
+| 业务问题 | 分析结果 | 复核依据 |
+| --- | --- | --- |
+| 哪个月的支付金额最高？ | 在可比月份中，2017 年 11 月支付金额和订单量同时见顶。已送达订单达 7,289 笔，环比增长 62.77%，客单价为 158.26，低于可比月份最高值 169.76。 | [月度趋势](docs/monthly_kpi_findings.md) · [SQL](sql/12_monthly_kpi.sql) |
+| 有多少客户再次购买？ | 93,358 名有已送达订单的客户中，2,801 人至少购买两次，窗口内复购率为 **3.00%**。同日多单可能包含拆单。 | [复购与 RFM](docs/customer_analysis_findings.md) · [SQL](sql/15_customer_repeat_summary.sql) |
+| 销售额集中在哪些卖家？ | 前 127 位卖家（约占 4.28%）合计贡献一半商品销售额，最大的单个卖家占 1.72%。 | [品类与卖家](docs/product_seller_findings.md) · [SQL](sql/23_seller_concentration.sql) |
+| 延迟订单的评价如何？ | 在有评价的订单中，延迟组低评分率为 **53.99%**，准时组为 **9.19%**。按订单结构分层后，差异方向一致。 | [履约与评价](docs/delivery_review_findings.md) · [分层 SQL](sql/25_delivery_review_structure_control.sql) |
 
-详细数字、口径和业务解释见：
+![Olist 电商经营仪表盘](outputs/figures/olist_business_dashboard.png)
 
-- [月度经营趋势](docs/monthly_kpi_findings.md)
-- [客户复购、留存与 RFM](docs/customer_analysis_findings.md)
-- [商品品类与卖家结构](docs/product_seller_findings.md)
-- [履约质量与客户评价](docs/delivery_review_findings.md)
+## 配送线路排查建议
 
-## 延展案例：跨州配送线路风险分析
+| 线路 | 订单数 | 延迟订单数 | 延迟率 | 延迟订单平均晚到 | 建议 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| SP → RJ | 8,048 | 1,258 | 15.63% | 12.98 天 | 优先排查，进一步按月份和卖家拆分 |
+| SP → SP | 30,313 | 1,907 | 6.29% | 6.48 天 | 持续监控延迟总量，关注高峰期变化 |
 
-在整体履约分析基础上，我继续把订单下钻到“卖家州 → 客户州”线路层面，综合延迟订单数、延迟率、平均延迟天数和低评分率确定排查顺序。结果显示，**SP → RJ 应作为第一优先排查线路**；**SP → SP** 虽然延迟率低于整体水平，但延迟订单绝对数量最多，更适合持续进行规模监控。
+**为什么有两个延迟率？** 全站有 96,470 笔已送达且日期完整的订单，其中 7,826 笔延迟（**8.11%**）。为把订单归到唯一线路，线路分析排除了 1,275 笔多卖家订单，再剔除订单不足 100 笔的线路，余下 90,069 笔中有 7,345 笔延迟（**8.15%**）。
 
-这个案例包含可复现 SQL、结果校验、5 张静态图、离线 ECharts 数据大屏和答辩演示文稿：
+低评分指订单平均评分不超过 2 分，未评价订单不计入评分率分母。现有数据可以帮助安排排查顺序，无法确定延迟原因或承运商责任。
 
-- [查看完整案例](case_studies/delivery_route_risk/README.md)
-- [打开数据大屏源码](case_studies/delivery_route_risk/dashboard.html)
-
-![跨州配送线路经营看板](case_studies/delivery_route_risk/figures/dashboard_preview.png)
+[线路 SQL](case_studies/delivery_route_risk/code/route_priority.sql) · [70 条线路明细](case_studies/delivery_route_risk/data/route_priority.csv) · [结果校验](case_studies/delivery_route_risk/data/validation_summary.txt) · [演示文稿](case_studies/delivery_route_risk/presentation/Olist跨州配送线路风险分析.pptx) · [离线看板源码](case_studies/delivery_route_risk/dashboard.html)
 
 ## 分析过程中的关键处理
 

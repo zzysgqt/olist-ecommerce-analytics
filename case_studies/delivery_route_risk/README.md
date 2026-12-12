@@ -2,7 +2,9 @@
 
 这个案例把原项目中的履约分析继续下钻到“卖家州 → 客户州”线路层面，回答一个更具体的业务问题：**哪些配送线路应优先排查？**
 
-![配送线路经营看板](figures/dashboard_preview.png)
+[**在线体验交互看板 ↗**](https://zzysgqt.github.io/olist-ecommerce-analytics/) · [返回经营分析](../../README.md)
+
+[![配送线路经营看板](figures/dashboard_preview.png)](https://zzysgqt.github.io/olist-ecommerce-analytics/)
 
 ## 结论
 
